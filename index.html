@@ -1,516 +1,174 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
-
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis 18 Años | César Jhair</title>
-
-  <!-- Favicon SVG Integrado -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020409'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='bold' fill='%23D4AF37'%3E18%3C/text%3E%3C/svg%3E">
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tipografías Luxury -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <title>Mis 18 años | César Jhair</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
 </head>
-
-<body
-  class="bg-[#020409] text-slate-200 min-h-screen antialiased selection:bg-[#D4AF37] selection:text-slate-950 relative overflow-x-hidden">
-
-  <!-- Fondo de Luz Ambiental y Partículas Orgánicas -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div
-      class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#0c1830]/25 rounded-full blur-[200px]">
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="César Jhair, inicio"><span class="brand-mark">CJ</span><span>César Jhair</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#evento">El evento</a>
+        <a class="nav-action" href="#confirmacion">Confirmar</a>
+      </nav>
     </div>
-    <div class="absolute bottom-10 right-[-10%] w-[600px] h-[600px] bg-[#081224]/20 rounded-full blur-[200px]"></div>
-    <div class="absolute top-1/2 left-[-10%] w-[500px] h-[500px] bg-[#0f1f3d]/15 rounded-full blur-[170px]"></div>
-  </div>
-
-  <div class="relative z-10">
-
-    <!-- ================= 1. SECCIÓN PRINCIPAL (HERO) ================= -->
-    <header
-      class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-20 relative border-b border-[#D4AF37]/20 overflow-hidden">
-
-      <!-- ARCO COMPLETO DE GLOBOS + ESTRELLAS LUXURY -->
-      <div class="absolute top-0 left-0 right-0 h-80 pointer-events-none overflow-hidden z-0">
-        <!-- Estrellas vectoriales animadas -->
-        <svg
-          class="absolute top-16 left-[12%] w-8 h-8 text-[#FFF1B0] drop-shadow-[0_0_12px_rgba(255,241,176,0.9)] animate-pulse"
-          viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-        </svg>
-        <svg
-          class="absolute top-8 left-[32%] w-10 h-10 text-[#D4AF37] drop-shadow-[0_0_15px_rgba(212,175,55,0.8)] animate-pulse"
-          style="animation-delay: 0.5s;" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z" />
-        </svg>
-        <svg
-          class="absolute top-12 left-[48%] -translate-x-1/2 w-12 h-12 text-[#FFF1B0] drop-shadow-[0_0_20px_rgba(255,241,176,1)] animate-pulse"
-          style="animation-delay: 1.2s;" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
-        </svg>
-        <svg
-          class="absolute top-6 right-[30%] w-9 h-9 text-[#D4AF37] drop-shadow-[0_0_15px_rgba(212,175,55,0.8)] animate-pulse"
-          style="animation-delay: 0.8s;" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z" />
-        </svg>
-        <svg
-          class="absolute top-18 right-[10%] w-8 h-8 text-[#FFF1B0] drop-shadow-[0_0_12px_rgba(255,241,176,0.9)] animate-pulse"
-          style="animation-delay: 0.3s;" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-        </svg>
-
-        <div class="w-full h-full relative opacity-90">
-          <div
-            class="absolute -top-4 -left-4 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#FFF1B0] via-[#D4AF37] to-[#8C6D14] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_25px_rgba(212,175,55,0.7)] animate-float">
-          </div>
-          <div
-            class="absolute top-2 left-8 sm:left-12 w-20 h-28 sm:w-24 sm:h-34 bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#020409] border border-[#D4AF37]/50 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_30px_rgba(30,58,138,0.9)] animate-float"
-            style="animation-delay: 0.3s;"></div>
-          <div
-            class="absolute -top-2 left-24 sm:left-32 w-14 h-20 sm:w-18 sm:h-24 bg-gradient-to-br from-[#E5C158] to-[#AA7C11] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_20px_rgba(212,175,55,0.6)] animate-float"
-            style="animation-delay: 0.7s;"></div>
-          <div
-            class="absolute top-10 left-36 sm:left-48 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#1D4ED8] via-[#0F172A] to-[#020409] border border-[#D4AF37]/40 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_25px_rgba(30,58,138,0.8)] animate-float"
-            style="animation-delay: 1.1s;"></div>
-          <div
-            class="absolute top-28 left-2 sm:left-6 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#FFF1B0] via-[#D4AF37] to-[#AA7C11] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_20px_rgba(212,175,55,0.6)] animate-float"
-            style="animation-delay: 0.5s;"></div>
-          <div
-            class="absolute top-44 left-10 sm:left-16 w-13 h-18 sm:w-16 sm:h-22 bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#020409] border border-[#D4AF37]/40 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_22px_rgba(37,99,235,0.7)] animate-float"
-            style="animation-delay: 1.4s;"></div>
-
-          <div
-            class="absolute -top-3 left-[32%] w-15 h-20 sm:w-18 sm:h-26 bg-gradient-to-br from-[#FFF1B0] via-[#D4AF37] to-[#8C6D14] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_22px_rgba(212,175,55,0.6)] animate-float"
-            style="animation-delay: 0.4s;"></div>
-          <div
-            class="absolute top-1 left-[40%] w-18 h-24 sm:w-22 sm:h-30 bg-gradient-to-br from-[#1D4ED8] via-[#0F172A] to-[#020409] border border-[#D4AF37]/50 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_30px_rgba(30,58,138,0.9)] animate-float"
-            style="animation-delay: 0.9s;"></div>
-          <div
-            class="absolute -top-4 left-[50%] -translate-x-1/2 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#E5C158] to-[#AA7C11] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_25px_rgba(212,175,55,0.7)] animate-float"
-            style="animation-delay: 0.2s;"></div>
-          <div
-            class="absolute top-2 right-[40%] w-17 h-23 sm:w-20 sm:h-28 bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#020409] border border-[#D4AF37]/40 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_25px_rgba(30,58,138,0.8)] animate-float"
-            style="animation-delay: 1.2s;"></div>
-          <div
-            class="absolute -top-2 right-[32%] w-14 h-19 sm:w-17 sm:h-24 bg-gradient-to-br from-[#FFF1B0] via-[#D4AF37] to-[#8C6D14] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_20px_rgba(212,175,55,0.6)] animate-float"
-            style="animation-delay: 0.6s;"></div>
-
-          <div
-            class="absolute -top-4 -right-4 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#FFF1B0] via-[#D4AF37] to-[#8C6D14] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_25px_rgba(212,175,55,0.7)] animate-float"
-            style="animation-delay: 0.1s;"></div>
-          <div
-            class="absolute top-2 right-8 sm:right-12 w-20 h-28 sm:w-24 sm:h-34 bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#020409] border border-[#D4AF37]/50 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_30px_rgba(30,58,138,0.9)] animate-float"
-            style="animation-delay: 0.8s;"></div>
-          <div
-            class="absolute -top-2 right-24 sm:right-32 w-14 h-20 sm:w-18 sm:h-24 bg-gradient-to-br from-[#E5C158] to-[#AA7C11] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_20px_rgba(212,175,55,0.6)] animate-float"
-            style="animation-delay: 0.5s;"></div>
-          <div
-            class="absolute top-10 right-36 sm:right-48 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#1D4ED8] via-[#0F172A] to-[#020409] border border-[#D4AF37]/40 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_25px_rgba(30,58,138,0.8)] animate-float"
-            style="animation-delay: 1.0s;"></div>
-          <div
-            class="absolute top-28 right-2 sm:right-6 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-br from-[#FFF1B0] via-[#D4AF37] to-[#AA7C11] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_20px_rgba(212,175,55,0.6)] animate-float"
-            style="animation-delay: 0.3s;"></div>
-          <div
-            class="absolute top-44 right-10 sm:right-16 w-13 h-18 sm:w-16 sm:h-22 bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#020409] border border-[#D4AF37]/40 rounded-[50%_50%_50%_50%/40%_40%_60%_60%] shadow-[0_0_22px_rgba(37,99,235,0.7)] animate-float"
-            style="animation-delay: 1.3s;"></div>
+  </header>
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo halo-one"></div><div class="halo halo-two"></div><div class="halo halo-three"></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+        <span class="spark spark-three">✦</span><span class="spark spark-four">✧</span>
+        <div class="star-field">
+          <span style="--x:8%;--y:17%;--size:22px;--delay:-1s">✦</span>
+          <span style="--x:13%;--y:37%;--size:11px;--delay:-3s">✧</span>
+          <span style="--x:6%;--y:55%;--size:15px;--delay:-2s">✦</span>
+          <span style="--x:17%;--y:72%;--size:25px;--delay:-4s">✦</span>
+          <span style="--x:10%;--y:86%;--size:12px;--delay:-1.5s">✧</span>
+          <span style="--x:25%;--y:12%;--size:13px;--delay:-2.5s">✦</span>
+          <span style="--x:29%;--y:30%;--size:9px;--delay:-.5s">✦</span>
+          <span style="--x:24%;--y:57%;--size:11px;--delay:-4.5s">✧</span>
+          <span style="--x:31%;--y:85%;--size:14px;--delay:-2s">✦</span>
+          <span style="--x:39%;--y:8%;--size:12px;--delay:-3.5s">✧</span>
+          <span style="--x:59%;--y:9%;--size:14px;--delay:-1s">✦</span>
+          <span style="--x:70%;--y:14%;--size:18px;--delay:-2s">✦</span>
+          <span style="--x:77%;--y:29%;--size:10px;--delay:-3s">✧</span>
+          <span style="--x:86%;--y:16%;--size:24px;--delay:-1.5s">✦</span>
+          <span style="--x:93%;--y:38%;--size:14px;--delay:-4s">✧</span>
+          <span style="--x:82%;--y:53%;--size:20px;--delay:-2.5s">✦</span>
+          <span style="--x:95%;--y:66%;--size:19px;--delay:-.5s">✦</span>
+          <span style="--x:87%;--y:83%;--size:13px;--delay:-3.5s">✧</span>
+          <span style="--x:74%;--y:76%;--size:16px;--delay:-2s">✦</span>
+          <span style="--x:66%;--y:90%;--size:10px;--delay:-4s">✧</span>
         </div>
+        <div class="deco-fan deco-fan-left"></div><div class="deco-fan deco-fan-right"></div>
+        <div class="hero-frame"></div>
       </div>
-
-      <!-- Marco Superior con Bordes Suaves -->
-      <div
-        class="absolute top-8 left-8 right-8 bottom-8 border border-[#D4AF37]/20 rounded-3xl pointer-events-none hidden md:block z-10">
-      </div>
-
-      <div data-aos="fade-down" data-aos-duration="1200" class="space-y-3 relative z-10 mt-14 sm:mt-12">
-        <p class="text-[#D4AF37] text-xs sm:text-sm font-medium tracking-[0.35em] uppercase">
-          XVIII • DICIEMBRE XXXI
-        </p>
-        <p class="text-slate-400 text-xs tracking-[0.2em] uppercase">
-          Te invito a celebrar conmigo
-        </p>
-      </div>
-
-      <hgroup data-aos="zoom-in" data-aos-duration="1400" class="my-8 flex flex-col items-center relative z-10">
-        <!-- Número 18 Emblemático con bordes circulares/suavizados -->
-        <figure
-          class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl border border-[#D4AF37]/40 bg-[#050810]/90 flex items-center justify-center mb-6 shadow-[0_0_35px_rgba(212,175,55,0.15)] gold-pulse">
-          <span class="text-4xl sm:text-5xl font-extrabold gold-gradient-text font-serif-luxury">18</span>
-        </figure>
-
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider text-white uppercase drop-shadow-md">
-          Mis 18 Años
-        </h1>
-
-        <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-4"></div>
-
-        <p class="text-2xl sm:text-3xl text-[#D4AF37] font-serif-luxury tracking-widest uppercase">
-          César Jhair
-        </p>
-
-        <!-- Botón Reproductor con esquinas redondas -->
-        <div data-aos="fade-up" data-aos-duration="1200" class="mt-6 relative z-10">
-          <button id="music-btn" type="button"
-            class="px-8 py-3.5 bg-[#050810]/90 hover:bg-[#090e1a] text-[#D4AF37] border border-[#D4AF37]/40 rounded-full transition-all text-xs tracking-[0.2em] uppercase font-semibold flex items-center gap-3 cursor-pointer shadow-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] active:scale-95">
-            <i data-lucide="music" class="w-4 h-4 text-[#D4AF37]"></i>
-            <span id="music-btn-text">Reproducir Música</span>
-
-            <div id="equalizer" class="flex items-end gap-1 h-4 ml-1">
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-            </div>
-          </button>
-          <audio id="bg-music" src="music/One Direction - 18 (Audio)(mp3j.cc).mp3" loop preload="auto"></audio>
+      <div class="hero-content">
+        <div class="eyebrow hero-kicker"><span></span> Una noche de celebración <span></span></div>
+        <div class="monogram" aria-hidden="true"><span>XVIII</span></div>
+        <h1 id="titulo">Mis 18 años</h1>
+        <p class="hero-name">César Jhair</p>
+        <p class="hero-date"><span>31 de diciembre</span><i aria-hidden="true">✦</i><span>2026</span><i aria-hidden="true">✦</i><span>9:30 p. m.</span></p>
+        <p class="hero-description">Me encantaría compartir contigo esta fecha tan especial.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#evento">Ver detalles <span aria-hidden="true">↓</span></a>
+          <button class="button button-outline" id="music-btn" type="button" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="music-btn-text">Reproducir música</span></button>
         </div>
-      </hgroup>
-
-      <!-- SECCIÓN: BAÚL DE RECUERDOS (FOTOS) -->
-      <section data-aos="fade-up" data-aos-duration="1000" class="text-center space-y-6 my-12 max-w-2xl mx-auto px-6">
-        <div class="luxury-card p-8 sm:p-10 space-y-5 rounded-3xl border-[#D4AF37]/40 relative overflow-hidden">
-          <div
-            class="w-14 h-14 rounded-2xl border border-[#D4AF37]/40 bg-[#020409] text-[#D4AF37] mx-auto flex items-center justify-center shadow-inner">
-            <i data-lucide="camera" class="w-7 h-7"></i>
-          </div>
-
-          <div class="space-y-1">
-            <h2 class="text-xs font-semibold text-[#D4AF37] uppercase tracking-[0.3em]">
-              Captura el Momento
-            </h2>
-            <p class="text-2xl font-extrabold gold-gradient-text uppercase font-serif-luxury tracking-wider">
-              Álbum Compartido
-            </p>
-          </div>
-
-          <p class="text-slate-300 text-xs sm:text-sm tracking-wider leading-relaxed">
-            ¡Quiero guardar todos los recuerdos de esta noche! Durante o después de la fiesta, sube aquí las fotos y
-            videos que tomes para no perder ningún momento.
-          </p>
-
-          <div class="pt-3">
-            <a href="https://drive.google.com/drive/folders/1DCWw6ZFEbR37EkAEcR_DEDF24OyVkpVA?usp=sharing"
-              target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-3 px-8 py-3.5 gold-gradient-bg text-slate-950 font-bold text-xs tracking-[0.2em] uppercase rounded-full transition-all shadow-xl active:scale-95">
-              <i data-lucide="upload-cloud" class="w-4 h-4 text-slate-950"></i>
-              <span>Subir Fotos de la Fiesta</span>
-            </a>
-          </div>
+        <p id="music-status" class="feedback" role="status"></p>
+        <audio id="bg-music" src="music/One Direction - 18 (Audio)(mp3j.cc).mp3" loop preload="none"></audio>
+      </div>
+    </section>
+    <div class="content-wrap">
+      <section class="countdown-section" aria-labelledby="countdown-heading">
+        <p class="eyebrow" id="countdown-heading">Cuenta regresiva · 31 de diciembre, 9:30 p. m. (Perú)</p>
+        <div class="countdown" role="timer" aria-label="Tiempo restante para el evento">
+          <div><strong id="days">0</strong><span>Días</span></div>
+          <div><strong id="hours">00</strong><span>Horas</span></div>
+          <div><strong id="minutes">00</strong><span>Minutos</span></div>
+          <div><strong id="seconds">00</strong><span>Segundos</span></div>
         </div>
+        <p id="countdown-ended" class="feedback" hidden>¡Llegó el día de la celebración!</p>
       </section>
-
-      <div class="absolute bottom-6 text-[#D4AF37]/50 animate-float z-10">
-        <i data-lucide="chevron-down" class="w-6 h-6"></i>
-      </div>
-    </header>
-
-    <main class="max-w-4xl mx-auto px-6 py-20 space-y-20">
-
-      <!-- ================= SECCIÓN: PADRES Y PADRINOS ================= -->
-      <section data-aos="fade-up" data-aos-duration="1000" aria-labelledby="family-heading" class="space-y-8">
-        <h2 id="family-heading" class="sr-only">Mis Padres y Padrinos</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <!-- Tarjeta Mis Padres -->
-          <article data-aos="fade-right" data-aos-duration="1000"
-            class="luxury-card p-8 text-center rounded-3xl flex flex-col items-center justify-center space-y-5">
-            <div class="p-3.5 rounded-2xl border border-[#D4AF37]/40 bg-[#020409] text-[#D4AF37]">
-              <i data-lucide="heart" class="w-6 h-6"></i>
-            </div>
-
-            <div class="space-y-1">
-              <p class="text-slate-400 text-xs tracking-widest uppercase">Con la bendición y apoyo de</p>
-              <h3 class="text-xl font-bold text-[#D4AF37] uppercase tracking-wider">Mis Padres</h3>
-            </div>
-
-            <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent my-1"></div>
-
-            <div class="space-y-2">
-              <p class="text-slate-100 font-serif-luxury text-lg tracking-wide">Rosario Alderete Escajadillo</p>
-              <p class="text-slate-100 font-serif-luxury text-lg tracking-wide">Julio César Castilla Vivanco</p>
+      <section id="evento" class="section-block" aria-labelledby="evento-heading">
+        <div class="section-heading"><p class="eyebrow">01 · La celebración</p><h2 id="evento-heading">Detalles del evento</h2><p>Todo lo que necesitas saber para acompañarme.</p></div>
+        <div class="card-grid">
+          <article class="panel">
+            <div class="panel-icon" aria-hidden="true">✦</div>
+            <p class="eyebrow">Recepción</p>
+            <h3>Jueves, 31 de diciembre</h3>
+            <p class="detail-line">9:30 p. m. · Hora de Perú</p>
+            <div class="panel-divider"></div>
+            <p class="label">Local de recepción</p>
+            <p class="detail-line">Marytere - Sunampe, Chincha</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://maps.app.goo.gl/krshLaDEU4M59i249" target="_blank" rel="noopener noreferrer">Ver mapa ↗</a>
+              <a class="text-link" id="calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mis+18+a%C3%B1os+%7C+C%C3%A9sar+Jhair&amp;dates=20270101T023000Z/20270101T090000Z&amp;location=Marytere%2C+Sunampe%2C+Chincha%2C+Per%C3%BA" target="_blank" rel="noopener noreferrer">Agendar ↗</a>
             </div>
           </article>
-
-          <!-- Tarjeta Mis Padrinos -->
-          <article data-aos="fade-left" data-aos-duration="1000"
-            class="luxury-card p-8 text-center rounded-3xl flex flex-col items-center justify-center space-y-5">
-            <div class="p-3.5 rounded-2xl border border-[#D4AF37]/40 bg-[#020409] text-[#D4AF37]">
-              <i data-lucide="sparkles" class="w-6 h-6"></i>
-            </div>
-
-            <div class="space-y-1">
-              <p class="text-slate-400 text-xs tracking-widest uppercase">Guías en esta nueva etapa</p>
-              <h3 class="text-xl font-bold text-[#D4AF37] uppercase tracking-wider">Mis Padrinos</h3>
-            </div>
-
-            <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent my-1"></div>
-
-            <div class="space-y-2">
-              <p class="text-slate-100 font-serif-luxury text-lg tracking-wide">Elizabeth Katherine Auris Yataco</p>
-              <p class="text-slate-100 font-serif-luxury text-lg tracking-wide">Jesús Daniel Crisóstomo Guerra</p>
-            </div>
+          <article class="panel">
+            <div class="panel-icon" aria-hidden="true">◇</div>
+            <p class="eyebrow">Código de vestimenta</p>
+            <h3>Etiqueta elegante</h3>
+            <p class="detail-line">Traje formal / Vestido de gala</p>
+            <div class="panel-divider"></div>
+            <p class="detail-line">Celebremos esta noche con estilo.</p>
           </article>
         </div>
       </section>
-
-      <!-- ================= 2. CUENTA REGRESIVA ================= -->
-      <section data-aos="fade-up" data-aos-duration="1000" aria-labelledby="countdown-heading"
-        class="luxury-card p-8 sm:p-12 text-center rounded-3xl">
-        <p id="countdown-heading" class="text-[#D4AF37] text-xs font-semibold uppercase tracking-[0.3em] mb-8">
-          Cuenta Regresiva para la Recepción
-        </p>
-
-        <aside aria-label="Tiempo restante para el evento"
-          class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
-          <time datetime="P0D"
-            class="bg-[#020409]/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col items-center justify-center shadow-inner">
-            <span id="days" class="text-3xl sm:text-5xl font-extrabold gold-gradient-text font-serif-luxury">0</span>
-            <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-[0.2em] mt-2">Días</span>
-          </time>
-          <time datetime="P0H"
-            class="bg-[#020409]/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col items-center justify-center shadow-inner">
-            <span id="hours" class="text-3xl sm:text-5xl font-extrabold gold-gradient-text font-serif-luxury">00</span>
-            <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-[0.2em] mt-2">Horas</span>
-          </time>
-          <time datetime="P0M"
-            class="bg-[#020409]/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col items-center justify-center shadow-inner">
-            <span id="minutes"
-              class="text-3xl sm:text-5xl font-extrabold gold-gradient-text font-serif-luxury">00</span>
-            <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-[0.2em] mt-2">Minutos</span>
-          </time>
-          <time datetime="P0S"
-            class="bg-[#020409]/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col items-center justify-center shadow-inner">
-            <span id="seconds"
-              class="text-3xl sm:text-5xl font-extrabold gold-gradient-text font-serif-luxury">00</span>
-            <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-[0.2em] mt-2">Segundos</span>
-          </time>
-        </aside>
-      </section>
-
-      <!-- ================= 3. RECEPCIÓN Y CÓDIGO DE VESTIMENTA ================= -->
-      <section aria-labelledby="events-heading" class="space-y-8">
-        <h2 id="events-heading" class="sr-only">Recepción y Código de Vestimenta</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <!-- Recepción -->
-          <article data-aos="fade-right" data-aos-duration="1000"
-            class="luxury-card p-8 rounded-3xl text-center flex flex-col items-center justify-between space-y-6 border-[#D4AF37]/40 shadow-[0_0_30px_rgba(212,175,55,0.08)]">
-            <div class="space-y-4 flex flex-col items-center w-full">
-              <div class="p-3.5 rounded-2xl border border-[#D4AF37]/50 bg-[#020409] text-[#D4AF37]">
-                <i data-lucide="party-popper" class="w-6 h-6"></i>
-              </div>
-
-              <div class="space-y-1">
-                <h3 class="text-xl font-bold text-[#D4AF37] uppercase tracking-wider">Recepción</h3>
-                <span
-                  class="inline-block text-[10px] text-[#D4AF37] border border-[#D4AF37]/40 bg-[#020409] px-3.5 py-1 rounded-full uppercase tracking-widest font-semibold mt-1">
-                  Evento Principal
-                </span>
-              </div>
-
-              <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent my-1"></div>
-
-              <div class="space-y-1">
-                <p class="text-slate-100 font-medium text-base"><time datetime="2026-12-31T22:00">Jueves, 31 de
-                    Diciembre</time></p>
-                <p class="text-slate-300 font-semibold text-xs tracking-wider uppercase">Hora: <time
-                    datetime="21:30">9:30 PM</time></p>
-              </div>
-
-              <div class="pt-2 text-slate-300 text-xs tracking-wide">
-                <p class="font-semibold text-slate-200">Local de Recepción</p>
-                <address class="not-italic text-slate-400">Marytere - Sunampe, Chincha</address>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 w-full mt-4">
-              <a href="https://maps.app.goo.gl/krshLaDEU4M59i249" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-3 bg-[#020409] hover:bg-slate-900 text-[#D4AF37] border border-[#D4AF37]/40 rounded-full text-[11px] tracking-wider uppercase transition-all shadow-md active:scale-95">
-                <span>Maps</span>
-                <i data-lucide="external-link" class="w-3 h-3 text-[#D4AF37]"></i>
-              </a>
-              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis+18+A%C3%B1os+%7C+C%C3%A9sars+Jhair&dates=20261231T213000/20270101T040000&details=Te+espero+para+celebrar+juntos+mis+18+a%C3%B1os.+%C2%A1No+faltes%21&location=Sunampe,+Chincha,+Ica"
-                target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-3 gold-gradient-bg text-slate-950 font-bold rounded-full text-[11px] tracking-wider uppercase transition-all shadow-md active:scale-95">
-                <span>Agendar</span>
-                <i data-lucide="calendar-plus" class="w-3 h-3 text-slate-950"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- Código de Vestimenta -->
-          <article data-aos="fade-left" data-aos-duration="1000" aria-labelledby="info-heading"
-            class="luxury-card p-8 rounded-3xl text-center flex flex-col items-center justify-between space-y-6">
-            <div class="space-y-4 flex flex-col items-center w-full">
-              <div class="p-3.5 rounded-2xl border border-[#D4AF37]/40 bg-[#020409] text-[#D4AF37]">
-                <i data-lucide="shirt" class="w-6 h-6"></i>
-              </div>
-              <div class="space-y-1">
-                <h3 id="info-heading" class="text-xl font-bold text-[#D4AF37] uppercase tracking-wider">Código de
-                  Vestimenta</h3>
-                <span
-                  class="inline-block text-[10px] text-[#D4AF37] border border-[#D4AF37]/40 bg-[#020409] px-3.5 py-1 rounded-full uppercase tracking-widest font-semibold mt-1">
-                  Etiqueta
-                </span>
-              </div>
-              <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent my-1"></div>
-              <div class="space-y-2 py-4">
-                <p class="text-slate-100 font-serif-luxury text-2xl tracking-widest uppercase font-bold text-[#D4AF37]">
-                  ELEGANTE</p>
-                <p class="text-slate-400 text-xs tracking-wider">Traje formal / Vestido de gala</p>
-              </div>
-            </div>
-            <div class="w-full pt-4">
-              <div class="text-[10px] text-[#D4AF37]/70 uppercase tracking-widest font-semibold">¡Su presencia es un
-                honor!</div>
-            </div>
-          </article>
+      <section class="section-block" aria-labelledby="family-heading">
+        <div class="section-heading"><p class="eyebrow">02 · Mi familia</p><h2 id="family-heading">Con especial cariño</h2></div>
+        <div class="card-grid">
+          <article class="panel family-panel"><p class="eyebrow">Mis padres</p><h3>Rosario Alderete Escajadillo</h3><p>Julio César Castilla Vivanco</p></article>
+          <article class="panel family-panel"><p class="eyebrow">Mis padrinos</p><h3>Elizabeth Katherine Auris Yataco</h3><p>Jesús Daniel Crisóstomo Guerra</p></article>
         </div>
       </section>
-
-      <!-- ================= 5. SOBRE DIGITAL INTERACTIVO (OBSEQUIOS) ================= -->
-      <section data-aos="fade-up" data-aos-duration="1000" aria-labelledby="gift-heading" class="text-center space-y-6">
-        <h2 id="gift-heading" class="text-xs font-semibold text-[#D4AF37] uppercase tracking-[0.3em]">
-          Muestra de Afecto & Presentes
-        </h2>
-
-        <div id="envelope-wrapper" class="envelope-wrapper">
-          <div class="envelope-container pt-12 pb-4 px-4 rounded-3xl">
-            <div class="envelope-flap"></div>
-            <div class="envelope-seal font-serif-luxury font-bold text-xs">XVIII</div>
-
-            <div class="envelope-card space-y-4 rounded-2xl">
-              <div
-                class="p-2.5 border border-[#D4AF37]/30 bg-[#050810] w-11 h-11 rounded-xl mx-auto flex items-center justify-center text-[#D4AF37]">
-                <i data-lucide="gift" class="w-5 h-5"></i>
-              </div>
-
-              <p class="text-xs text-slate-300 tracking-wider uppercase">
-                Tu presencia es mi mejor regalo. Si deseas realizar un presente adicional:
-              </p>
-
-              <div class="p-4 bg-[#050810] border border-slate-800/80 rounded-xl space-y-2 text-left text-xs relative">
-                <p class="text-[#D4AF37] font-semibold tracking-wider uppercase">Número de Yape</p>
-                <p class="text-slate-300 font-medium flex items-center justify-between">
-                  <span>Número: <span id="yape-number" class="text-slate-100 font-bold">981995393</span></span>
-                  <span id="copy-badge"
-                    class="text-[10px] text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-0.5 rounded-full opacity-0 transition-opacity">¡Copiado!</span>
-                </p>
-              </div>
-
-              <p id="envelope-hint" class="text-[10px] text-[#D4AF37] tracking-widest uppercase font-semibold">
-                ✨ Toca para abrir el sobre
-              </p>
-            </div>
-          </div>
+      <section class="section-block" aria-labelledby="recuerdos-heading">
+        <div class="section-heading"><p class="eyebrow">03 · Recuerdos</p><h2 id="recuerdos-heading">Álbum compartido</h2></div>
+        <div class="panel feature-panel">
+          <p>Ayúdame a guardar los momentos de la fiesta. Comparte aquí tus fotos y videos durante o después de la celebración.</p>
+          <a class="button button-outline" href="https://drive.google.com/drive/folders/1DCWw6ZFEbR37EkAEcR_DEDF24OyVkpVA?usp=sharing" target="_blank" rel="noopener noreferrer">Compartir recuerdos ↗</a>
         </div>
       </section>
-
-      <!-- ================= 6. CONFIRMACIÓN (RSVP) ================= -->
-      <section data-aos="fade-up" data-aos-duration="1000" aria-labelledby="rsvp-heading"
-        class="luxury-card p-8 sm:p-12 text-center rounded-3xl relative">
-        <article>
-          <h3 id="rsvp-heading" class="text-3xl font-extrabold gold-gradient-text uppercase tracking-wider mb-2">
-            Confirmación de Asistencia
-          </h3>
-          <p class="text-slate-400 text-xs tracking-widest uppercase mb-8">
-            Favor de confirmar tu presencia directamente a WhatsApp
-          </p>
-
-          <div id="rsvp-container">
-            <form id="rsvp-form" class="space-y-6 max-w-md mx-auto text-left">
-              <div>
-                <label for="guest-name"
-                  class="block text-xs font-semibold text-[#D4AF37] uppercase tracking-widest mb-2">Tu
-                  Nombre Completo:</label>
-                <input type="text" id="guest-name" placeholder="Ej. César Jhair" required autocomplete="name"
-                  class="w-full px-5 py-3.5 bg-[#020409] border border-slate-800/90 rounded-2xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-[#D4AF37] transition-all text-sm">
+      <section class="section-block" aria-labelledby="gift-heading">
+        <div class="section-heading"><p class="eyebrow">04 · Presentes</p><h2 id="gift-heading">Un detalle opcional</h2></div>
+        <div class="gift-showcase">
+          <p class="gift-intro">Tu presencia es mi mejor regalo. Si deseas tener un detalle adicional, abre este sobre.</p>
+          <div class="gala-envelope" id="gala-envelope">
+            <div class="envelope-stage">
+              <div class="envelope-back" aria-hidden="true"></div>
+              <div class="envelope-letter" id="gift-letter" inert>
+                <span class="letter-ornament" aria-hidden="true">✦ &nbsp; XVIII &nbsp; ✦</span>
+                <span class="label">Número de Yape</span>
+                <strong id="yape-number">981995393</strong>
+                <button type="button" class="button button-outline" id="copy-btn">Copiar número</button>
+                <span id="copy-status" class="feedback" role="status"></span>
               </div>
-
-              <fieldset class="space-y-3">
-                <legend class="text-xs font-semibold text-[#D4AF37] uppercase tracking-widest mb-2">PASES PARA CUÁNTAS PERSONAS:</legend>
-                <div class="grid grid-cols-5 gap-2 sm:gap-3">
-                  <label
-                    class="flex flex-col items-center justify-center p-3 bg-[#020409] border border-slate-800 rounded-2xl cursor-pointer hover:border-[#D4AF37]/50 has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/15 transition-all">
-                    <input type="radio" name="guests" value="1" required checked class="accent-[#D4AF37] mb-1">
-                    <span class="text-sm font-bold text-slate-100">1</span>
-                  </label>
-                  <label
-                    class="flex flex-col items-center justify-center p-3 bg-[#020409] border border-slate-800 rounded-2xl cursor-pointer hover:border-[#D4AF37]/50 has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/15 transition-all">
-                    <input type="radio" name="guests" value="2" class="accent-[#D4AF37] mb-1">
-                    <span class="text-sm font-bold text-slate-100">2</span>
-                  </label>
-                  <label
-                    class="flex flex-col items-center justify-center p-3 bg-[#020409] border border-slate-800 rounded-2xl cursor-pointer hover:border-[#D4AF37]/50 has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/15 transition-all">
-                    <input type="radio" name="guests" value="3" class="accent-[#D4AF37] mb-1">
-                    <span class="text-sm font-bold text-slate-100">3</span>
-                  </label>
-                  <label
-                    class="flex flex-col items-center justify-center p-3 bg-[#020409] border border-slate-800 rounded-2xl cursor-pointer hover:border-[#D4AF37]/50 has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/15 transition-all">
-                    <input type="radio" name="guests" value="4" class="accent-[#D4AF37] mb-1">
-                    <span class="text-sm font-bold text-slate-100">4</span>
-                  </label>
-                  <label
-                    class="flex flex-col items-center justify-center p-3 bg-[#020409] border border-slate-800 rounded-2xl cursor-pointer hover:border-[#D4AF37]/50 has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/15 transition-all">
-                    <input type="radio" name="guests" value="5" class="accent-[#D4AF37] mb-1">
-                    <span class="text-sm font-bold text-slate-100">5</span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <button type="submit"
-                class="w-full py-4 px-6 gold-gradient-bg text-slate-950 font-bold text-xs tracking-[0.2em] uppercase rounded-full transition-all cursor-pointer shadow-xl active:scale-95 flex items-center justify-center gap-3">
-                <i data-lucide="message-circle" class="w-4 h-4 text-slate-950"></i>
-                <span>Confirmar por WhatsApp</span>
+              <div class="envelope-front" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+              <div class="envelope-seal" aria-hidden="true">CJ</div>
+              <button class="envelope-trigger" id="envelope-trigger" type="button" aria-expanded="false" aria-controls="gift-letter">
+                <span class="sr-only">Abrir sobre de regalo</span>
               </button>
-            </form>
-          </div>
-
-          <div id="rsvp-success" style="display: none;" class="py-8 space-y-3">
-            <div
-              class="w-12 h-12 border border-emerald-500/50 bg-[#020409] rounded-2xl flex items-center justify-center mx-auto text-emerald-400">
-              <i data-lucide="check" class="w-6 h-6"></i>
             </div>
-            <p class="text-xl font-bold text-emerald-400 uppercase tracking-wider">Asistencia Registrada</p>
-            <p class="text-xs text-slate-400 tracking-wider uppercase">Gracias por confirmar desde este dispositivo.
-              ¡Nos vemos en la celebración!</p>
+            <p class="envelope-hint" id="envelope-hint">Toca el sello para abrir el sobre</p>
+            <button class="button button-outline" id="envelope-close" type="button" hidden>Cerrar sobre</button>
           </div>
-        </article>
+        </div>
       </section>
-
-    </main>
-
-    <footer
-      class="py-12 text-center text-[10px] text-slate-500 tracking-[0.3em] uppercase border-t border-slate-900/80">
-      <p>CÉSAR JHAIR • XVIII AÑOS • MMVIII - MMXXVI</p>
-    </footer>
-
-  </div>
-
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script>
-    AOS.init({
-      once: true,
-      duration: 1000
-    });
-    lucide.createIcons();
-  </script>
-
-  <script src="script.js"></script>
+      <section class="section-block" id="confirmacion" aria-labelledby="rsvp-heading">
+        <div class="section-heading"><p class="eyebrow">05 · RSVP</p><h2 id="rsvp-heading">Confirma tu asistencia</h2><p>Tu invitación personal permite registrar tu asistencia.</p></div>
+        <div class="panel rsvp-panel">
+          <p id="rsvp-status" role="status">Comprobando invitación…</p>
+          <form id="rsvp-form" hidden>
+            <label for="guest-name">Nombre del invitado</label>
+            <input id="guest-name" type="text" readonly>
+            <label for="guest-count">Cantidad de personas</label>
+            <select id="guest-count" required></select>
+            <button type="submit" class="button button-gold" id="submit-btn">Guardar confirmación</button>
+          </form>
+          <div id="rsvp-success" hidden>
+            <p>Tu asistencia quedó registrada. Si deseas avisarme también por WhatsApp, abre el mensaje preparado.</p>
+            <a id="whatsapp-link" class="button button-gold" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <footer class="site-footer"><span class="footer-mark">CJ</span><p>César Jhair · XVIII años</p><span>31.12.2026</span></footer>
 </body>
-
 </html>
+
+
+

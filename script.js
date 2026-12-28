@@ -1,247 +1,221 @@
-// BASE DE DATOS PARA LAS INVITACIONES
-const SUPABASE_URL = "https://faordzxwqrrusaxjqike.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Os62BAjsb3EWOqOJY4u_MQ_rWVyQN5Q";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = 'https://faordzxwqrrusaxjqike.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Os62BAjsb3EWOqOJY4u_MQ_rWVyQN5Q';
+const PARTY_DATE = Date.parse('2026-12-31T21:30:00-05:00');
+const WHATSAPP = '51981995393';
 
-// 1. Configuración de la Fecha del Evento (31 de Diciembre de 2026, 21:30 PM)
-const partyDate = new Date(2026, 11, 31, 21, 30, 0).getTime();
+const byId = id => document.getElementById(id);
 
-// 2. Lógica de la Cuenta Regresiva
 function updateCountdown() {
-  const now = Date.now();
-  const difference = partyDate - now;
-
-  const daysEl = document.getElementById('days');
-  const hoursEl = document.getElementById('hours');
-  const minutesEl = document.getElementById('minutes');
-  const secondsEl = document.getElementById('seconds');
-
-  if (difference <= 0) {
-    if (daysEl) daysEl.innerText = "0";
-    if (hoursEl) hoursEl.innerText = "00";
-    if (minutesEl) minutesEl.innerText = "00";
-    if (secondsEl) secondsEl.innerText = "00";
-    return;
+  const remaining = Math.max(0, PARTY_DATE - Date.now());
+  const totalSeconds = Math.floor(remaining / 1000);
+  const values = {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor(totalSeconds / 3600) % 24,
+    minutes: Math.floor(totalSeconds / 60) % 60,
+    seconds: totalSeconds % 60
+  };
+  for (const [id, value] of Object.entries(values)) {
+    byId(id).textContent = id === 'days' ? String(value) : String(value).padStart(2, '0');
   }
-
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-  if (daysEl) daysEl.innerText = days;
-  if (hoursEl) hoursEl.innerText = String(hours).padStart(2, '0');
-  if (minutesEl) minutesEl.innerText = String(minutes).padStart(2, '0');
-  if (secondsEl) secondsEl.innerText = String(seconds).padStart(2, '0');
+  byId('countdown-ended').hidden = remaining > 0;
 }
-
 updateCountdown();
-setInterval(updateCountdown, 1000);
+const countdownTimer = setInterval(() => {
+  updateCountdown();
+  if (Date.now() >= PARTY_DATE) clearInterval(countdownTimer);
+}, 1000);
 
-// 3. Validación y Conexión con Supabase para Invitados
-document.addEventListener("DOMContentLoaded", async function () {
-  const urlParams = new URLSearchParams(window.location.search);
-  const codigoInvitado = urlParams.get('invitado');
-
-  const nameInput = document.getElementById('guest-name');
-  const rsvpContainer = document.getElementById('rsvp-container');
-  const rsvpForm = document.getElementById('rsvp-form');
-  const rsvpSuccess = document.getElementById('rsvp-success');
-
-  if (!codigoInvitado) {
-    if (rsvpContainer) {
-      rsvpContainer.innerHTML = `
-        <div class="p-6 bg-[#05070c] border border-[#D4AF37]/40 text-center space-y-4 my-4">
-          <div class="w-10 h-10 border border-[#D4AF37]/30 bg-[#0a0e17] mx-auto flex items-center justify-center text-[#D4AF37]">
-            <i data-lucide="lock" class="w-5 h-5"></i>
-          </div>
-          <div class="space-y-1">
-            <p class="text-[#D4AF37] font-bold uppercase tracking-wider text-sm font-serif-luxury">Enlace Personal Requerido</p>
-            <p class="text-xs text-slate-300 tracking-wider">Por favor, utiliza el enlace personalizado que se te envió por WhatsApp para poder confirmar tu asistencia.</p>
-          </div>
-        </div>
-      `;
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-    }
+const music = byId('bg-music');
+const musicButton = byId('music-btn');
+function updateMusicButton() {
+  const playing = !music.paused;
+  musicButton.setAttribute('aria-pressed', String(playing));
+  byId('music-btn-text').textContent = playing ? 'Pausar música' : 'Reproducir música';
+}
+music.addEventListener('play', updateMusicButton);
+music.addEventListener('pause', updateMusicButton);
+musicButton.addEventListener('click', async () => {
+  byId('music-status').textContent = '';
+  if (!music.paused) {
+    music.pause();
     return;
   }
-
   try {
-    const { data, error } = await supabaseClient
-      .from('invitados')
-      .select('*')
-      .eq('codigo', codigoInvitado.toLowerCase())
-      .maybeSingle();
-
-    if (error || !data) {
-      if (rsvpContainer) {
-        rsvpContainer.innerHTML = `
-          <div class="p-6 bg-[#05070c] border border-red-500/40 text-center space-y-4 my-4">
-            <div class="w-10 h-10 border border-red-500/30 bg-[#0a0e17] mx-auto flex items-center justify-center text-red-400">
-              <i data-lucide="x-circle" class="w-5 h-5"></i>
-            </div>
-            <div class="space-y-1">
-              <p class="text-red-400 font-bold uppercase tracking-wider text-sm font-serif-luxury">Invitación No Encontrada</p>
-              <p class="text-xs text-slate-300 tracking-wider">El código de invitación no es válido o no existe en el sistema.</p>
-            </div>
-          </div>
-        `;
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-      }
-      return;
-    }
-
-    if (data.estado === 'Confirmado') {
-      if (rsvpContainer) {
-        rsvpContainer.innerHTML = `
-          <div class="p-6 bg-[#05070c] border border-[#D4AF37]/40 text-center space-y-4 my-4">
-            <div class="w-10 h-10 border border-[#D4AF37]/30 bg-[#0a0e17] mx-auto flex items-center justify-center text-[#D4AF37]">
-              <i data-lucide="alert-circle" class="w-5 h-5"></i>
-            </div>
-            <div class="space-y-1">
-              <p class="text-[#D4AF37] font-bold uppercase tracking-wider text-sm font-serif-luxury">Invitación Ya Utilizada</p>
-              <p class="text-xs text-slate-300 tracking-wider">Hola <span class="text-white font-bold">${data.nombre}</span>, esta invitación ya fue confirmada anteriormente y no puede volverse a utilizar.</p>
-            </div>
-          </div>
-        `;
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-      }
-      return;
-    }
-
-    if (nameInput) {
-      nameInput.value = data.nombre;
-      nameInput.readOnly = true;
-      nameInput.title = "Este nombre está asociado a tu invitación personal";
-    }
-
-    // 4. Manejar el envío del formulario RSVP conectado a Supabase
-    if (rsvpForm) {
-      rsvpForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-
-        const selectedGuest = document.querySelector('input[name="guests"]:checked');
-        const count = selectedGuest ? selectedGuest.value : "";
-
-        if (!['1', '2', '3', '4', '5'].includes(count)) {
-          alert("Selecciona entre 1 y 5 personas para confirmar.");
-          return;
-        }
-
-        const text = `¡Hola César! Soy ${data.nombre} y confirmo mi asistencia a tus 18 años. Con pase para ${count} persona(s). ¡Nos vemos el 31!`;
-
-        const phone = "51981995393";
-        const message = encodeURIComponent(text);
-
-        const { data: updatedGuest, error: updateError } = await supabaseClient
-          .from('invitados')
-          .update({
-            estado: 'Confirmado',
-            pases: count
-          })
-          .eq('codigo', codigoInvitado.toLowerCase())
-          .select('codigo')
-          .maybeSingle();
-
-        if (updateError) {
-          console.error("Error al actualizar Supabase:", updateError);
-          alert("Hubo un error al procesar tu confirmación. Inténtalo de nuevo.");
-          return;
-        }
-
-        if (!updatedGuest) {
-          console.error("Supabase no actualizó ninguna invitación. Revisa las políticas RLS de UPDATE para la tabla invitados.");
-          alert("No se pudo guardar la confirmación. Revisa que tu invitación siga vigente e inténtalo de nuevo.");
-          return;
-        }
-
-        if (typeof confetti === 'function') {
-          confetti({
-            particleCount: 120,
-            spread: 80,
-            origin: { y: 0.6 },
-            colors: ['#FFF1B0', '#D4AF37', '#AA7C11', '#ffffff']
-          });
-        }
-
-        setTimeout(() => {
-          if (rsvpContainer) rsvpContainer.style.display = 'none';
-          if (rsvpSuccess) rsvpSuccess.style.display = 'block';
-
-          window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-        }, 1000);
-      });
-    }
-
-  } catch (err) {
-    console.error("Error de conexión con Supabase:", err);
+    await music.play();
+  } catch {
+    byId('music-status').textContent = 'No se pudo reproducir la música. Inténtalo de nuevo.';
+    updateMusicButton();
   }
 });
 
-// 5. Reproductor de Música con Ecualizador Animado
-const musicBtn = document.getElementById('music-btn');
-const musicBtnText = document.getElementById('music-btn-text');
-const bgMusic = document.getElementById('bg-music');
-const equalizer = document.getElementById('equalizer');
-let isPlaying = false;
-
-if (musicBtn && bgMusic) {
-  musicBtn.addEventListener('click', function () {
-    if (isPlaying) {
-      bgMusic.pause();
-      musicBtnText.innerText = "Reproducir Música";
-      equalizer.classList.remove('music-playing');
-      isPlaying = false;
-    } else {
-      bgMusic.play().then(() => {
-        musicBtnText.innerText = "Pausar Música";
-        equalizer.classList.add('music-playing');
-        isPlaying = true;
-      }).catch(error => {
-        console.error("Error al reproducir audio:", error);
-      });
-    }
-  });
-}
-
-// 6. Interacción del Sobre Digital + Copiado Automático a Portapapeles
-const envelopeWrapper = document.getElementById('envelope-wrapper');
-const envelopeHint = document.getElementById('envelope-hint');
-const yapeNumber = "981995393";
-const copyBadge = document.getElementById('copy-badge');
-
-if (envelopeWrapper) {
-  envelopeWrapper.addEventListener('click', function () {
-    this.classList.toggle('open');
-
-    if (this.classList.contains('open')) {
-      envelopeHint.innerText = "✨ Toca para cerrar el sobre";
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(yapeNumber).then(showCopyFeedback).catch(err => {
-          console.error("Error al copiar al portapapeles: ", err);
-        });
-      } else {
-        const tempInput = document.createElement("input");
-        tempInput.value = yapeNumber;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        showCopyFeedback();
-      }
-    } else {
-      envelopeHint.innerText = "✨ Toca para abrir el sobre";
-      if (copyBadge) copyBadge.style.opacity = '0';
-    }
-  });
-}
-
-function showCopyFeedback() {
-  if (copyBadge) {
-    copyBadge.style.opacity = '1';
-    setTimeout(() => {
-      copyBadge.style.opacity = '0';
-    }, 2500);
+byId('copy-btn').addEventListener('click', async () => {
+  const number = byId('yape-number').textContent.trim();
+  try {
+    await navigator.clipboard.writeText(number);
+    byId('copy-status').textContent = 'Número copiado.';
+  } catch {
+    byId('copy-status').textContent = 'Puedes seleccionar y copiar el número manualmente.';
   }
+});
+
+async function initializeRsvp() {
+  const status = byId('rsvp-status');
+  const form = byId('rsvp-form');
+  const submit = byId('submit-btn');
+  const code = new URLSearchParams(window.location.search).get('invitado')?.trim().toLowerCase();
+  if (!code) {
+    status.textContent = 'Abre el enlace personal que recibiste por WhatsApp para confirmar tu asistencia.';
+    return;
+  }
+  if (!window.supabase) {
+    status.textContent = 'No se pudo conectar con el servicio de invitaciones. Inténtalo más tarde.';
+    return;
+  }
+  try {
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const { data: guest, error } = await client.from('invitados')
+      .select('nombre,estado,pases').eq('codigo', code).maybeSingle();
+    if (error) throw error;
+    if (!guest) {
+      status.textContent = 'No encontramos esta invitación. Revisa el enlace personal.';
+      return;
+    }
+    if (guest.estado === 'Confirmado') {
+      status.textContent = 'Hola, ' + guest.nombre + '. Tu asistencia ya fue registrada.';
+      return;
+    }
+    byId('guest-name').value = guest.nombre;
+    const assigned = Number(guest.pases);
+    const limit = Number.isInteger(assigned) && assigned >= 1 ? Math.min(assigned, 5) : 5;
+    const count = byId('guest-count');
+    for (let n = 1; n <= limit; n++) {
+      const option = document.createElement('option');
+      option.value = String(n);
+      option.textContent = n + (n === 1 ? ' persona' : ' personas');
+      count.appendChild(option);
+    }
+    status.textContent = 'Selecciona cuántas personas asistirán con tu invitación.';
+    form.hidden = false;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const selected = Number(count.value);
+      if (!Number.isInteger(selected) || selected < 1 || selected > limit || submit.disabled) return;
+      submit.disabled = true;
+      submit.textContent = 'Guardando…';
+      status.textContent = 'Registrando tu asistencia…';
+      try {
+        const { data: updated, error: updateError } = await client.from('invitados')
+          .update({ estado: 'Confirmado', pases: selected })
+          .eq('codigo', code).select('codigo').maybeSingle();
+        if (updateError || !updated) throw updateError || new Error('Sin registro actualizado');
+        const message = '¡Hola César! Soy ' + guest.nombre + ' y confirmo mi asistencia a tus 18 años. Con pase para ' + selected + ' persona(s). ¡Nos vemos el 31!';
+        byId('whatsapp-link').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message);
+        form.hidden = true;
+        status.textContent = 'Confirmación guardada.';
+        byId('rsvp-success').hidden = false;
+        celebrateConfirmation();
+      } catch {
+        status.textContent = 'No se pudo guardar la confirmación. Inténtalo de nuevo.';
+        submit.disabled = false;
+        submit.textContent = 'Guardar confirmación';
+      }
+    });
+  } catch {
+    status.textContent = 'No se pudo consultar la invitación. Inténtalo de nuevo más tarde.';
+  }
+}
+initializeRsvp();
+
+
+const envelope = byId('gala-envelope');
+const envelopeTrigger = byId('envelope-trigger');
+const envelopeClose = byId('envelope-close');
+const giftLetter = byId('gift-letter');
+
+function setEnvelopeOpen(open) {
+  envelope.classList.toggle('is-open', open);
+  envelopeTrigger.setAttribute('aria-expanded', String(open));
+  giftLetter.inert = !open;
+  envelopeTrigger.hidden = open;
+  envelopeClose.hidden = !open;
+  byId('envelope-hint').textContent = open ? 'Tu carta está abierta' : 'Toca el sello para abrir el sobre';
+  if (open) {
+    byId('copy-btn').focus({ preventScroll: true });
+  } else {
+    envelopeTrigger.focus({ preventScroll: true });
+  }
+}
+envelopeTrigger.addEventListener('click', () => setEnvelopeOpen(true));
+envelopeClose.addEventListener('click', () => setEnvelopeOpen(false));
+
+function celebrateConfirmation() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = byId('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  ctx.scale(ratio, ratio);
+  const colors = ['#f9e39a', '#d4af37', '#b98b28', '#4d83d5', '#204f9b', '#ffffff'];
+  const pieces = Array.from({ length: 170 }, (_, i) => {
+    const fromLeft = i % 2 === 0;
+    return {
+      x: fromLeft ? width * .18 : width * .82,
+      y: height * .65,
+      vx: (fromLeft ? 1 : -1) * (2 + Math.random() * 7),
+      vy: -7 - Math.random() * 11,
+      size: 5 + Math.random() * 6,
+      angle: Math.random() * Math.PI,
+      spin: (Math.random() - .5) * .2,
+      color: colors[i % colors.length]
+    };
+  });
+  let start;
+  let previous;
+  function draw(time) {
+    if (start === undefined) start = time;
+    const dt = previous === undefined ? 1 : Math.min((time - previous) / 16.67, 2);
+    previous = time;
+    const elapsed = time - start;
+    ctx.clearRect(0, 0, width, height);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (3400 - elapsed) / 700));
+    for (const piece of pieces) {
+      piece.x += piece.vx * dt;
+      piece.y += piece.vy * dt;
+      piece.vy += .19 * dt;
+      piece.vx *= Math.pow(.993, dt);
+      piece.angle += piece.spin * dt;
+      ctx.save();
+      ctx.translate(piece.x, piece.y);
+      ctx.rotate(piece.angle);
+      ctx.fillStyle = piece.color;
+      ctx.fillRect(-piece.size / 2, -piece.size / 3, piece.size, piece.size * .65);
+      ctx.restore();
+    }
+    if (elapsed < 3400) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, width, height);
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: .08 });
+  document.querySelectorAll('.section-block').forEach(section => {
+    section.classList.add('reveal-ready');
+    observer.observe(section);
+  });
 }
