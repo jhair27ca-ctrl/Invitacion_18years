@@ -415,6 +415,17 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
   .deco-fan-right { right: 12px; }
 }
 
+
+/* Nombres de padres y padrinos */
+.panel.family-panel .family-name {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.4;
+  color: var(--light-gold);
+  margin: 8px 0 0;
+}
 </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="script.js?v=20261228"></script>
@@ -516,8 +527,8 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
       <section class="section-block" aria-labelledby="family-heading">
         <div class="section-heading"><p class="eyebrow">02 · Mi familia</p><h2 id="family-heading">Con especial cariño</h2></div>
         <div class="card-grid">
-          <article class="panel family-panel"><p class="eyebrow">Mis padres</p><h3>Rosario Alderete Escajadillo</h3><p>Julio César Castilla Vivanco</p></article>
-          <article class="panel family-panel"><p class="eyebrow">Mis padrinos</p><h3>Elizabeth Katherine Auris Yataco</h3><p>Jesús Daniel Crisóstomo Guerra</p></article>
+          <article class="panel family-panel"><p class="eyebrow">Mis padres</p><p class="family-name">Rosario Alderete Escajadillo</p><p class="family-name">Julio César Castilla Vivanco</p></article>
+          <article class="panel family-panel"><p class="eyebrow">Mis padrinos</p><p class="family-name">Elizabeth Katherine Auris Yataco</p><p class="family-name">Jesús Daniel Crisóstomo Guerra</p></article>
         </div>
       </section>
       <section class="section-block" aria-labelledby="recuerdos-heading">
@@ -576,6 +587,7 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
   <footer class="site-footer"><span class="footer-mark">CJ</span><p>César Jhair · XVIII años</p><span>31.12.2026</span></footer>
 </body>
 </html>
+
 
 
 

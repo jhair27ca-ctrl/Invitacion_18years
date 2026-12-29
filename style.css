@@ -403,3 +403,14 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
   .deco-fan-left { left: 12px; }
   .deco-fan-right { right: 12px; }
 }
+
+/* Nombres de padres y padrinos */
+.panel.family-panel .family-name {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.4;
+  color: var(--light-gold);
+  margin: 8px 0 0;
+}
