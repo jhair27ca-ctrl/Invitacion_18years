@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#fff1b3"/>
+      <stop offset=".42" stop-color="#e2bd58"/>
+      <stop offset=".75" stop-color="#b3872d"/>
+      <stop offset="1" stop-color="#f6dc86"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".45" cy=".3" r=".8">
+      <stop stop-color="#294a75"/>
+      <stop offset="1" stop-color="#0a1428"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#blue)" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M17 5h30l12 12v30L47 59H17L5 47V17Z" fill="none" stroke="url(#gold)" stroke-width="1.25" opacity=".8"/>
+  <path d="m32 7 1.6 4.4L38 13l-4.4 1.6L32 19l-1.6-4.4L26 13l4.4-1.6Z" fill="url(#gold)"/>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 24c-3-3-7-3-10-1-4 3-5 8-5 12 0 7 4 12 10 12 3 0 5-1 7-4" stroke-width="4"/>
+    <path d="M35 23h13m-5 0v16c0 7-3 10-8 10-3 0-5-2-5-4" stroke-width="4"/>
+    <path d="M13 51h8m22 0h8" stroke-width="1.4"/>
+  </g>
+  <path d="m32 52 2 3-2 3-2-3Z" fill="url(#gold)"/>
+</svg>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e1b">
   <title>Mis 18 años | César Jhair</title>
+  <link rel="icon" type="image/svg+xml" href="logo-cj.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -426,6 +427,20 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
   color: var(--light-gold);
   margin: 8px 0 0;
 }
+
+/* Emblema de César Jhair */
+.brand-mark, .footer-mark {
+  display: block;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 24%;
+  object-fit: contain;
+}
+.brand-mark { width: 40px; height: 40px; }
+.footer-mark { width: 36px; height: 36px; }
+@media (max-width: 640px) {
+  .brand-mark { width: 34px; height: 34px; }
+}
 </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="script.js?v=20261228"></script>
@@ -434,7 +449,7 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
   <a class="skip-link" href="#contenido">Ir al contenido</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="#inicio" aria-label="César Jhair, inicio"><span class="brand-mark">CJ</span><span>César Jhair</span></a>
+      <a class="brand" href="#inicio" aria-label="César Jhair, inicio"><img class="brand-mark" src="logo-cj.svg" alt="" width="38" height="38"><span>César Jhair</span></a>
       <nav aria-label="Navegación principal">
         <a href="#evento">El evento</a>
         <a class="nav-action" href="#confirmacion">Confirmar</a>
@@ -584,9 +599,10 @@ h1 { font-size: clamp(3.1rem, 8vw, 6.8rem); letter-spacing: -.055em; color: var(
     </div>
   </main>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-  <footer class="site-footer"><span class="footer-mark">CJ</span><p>César Jhair · XVIII años</p><span>31.12.2026</span></footer>
+  <footer class="site-footer"><img class="footer-mark" src="logo-cj.svg" alt="" width="34" height="34"><p>César Jhair · XVIII años</p><span>31.12.2026</span></footer>
 </body>
 </html>
+
 
 
 
